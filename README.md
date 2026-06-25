@@ -1,8 +1,8 @@
-# 🏠 HouseRental Pro v2.0
+# HouseRental 
 
 Application professionnelle de gestion et location de maisons — Java + JavaFX + SQLite.
 
-## 🚀 Lancement rapide
+##  Lancement rapide
 
 ```bash
 # Compiler
@@ -16,7 +16,7 @@ mvn package
 java -jar target/HouseRentalPro-2.0-all.jar
 ```
 
-## 🔑 Comptes de démo
+##  Comptes de démo
 
 | Rôle          | Email                          | Mot de passe |
 |---------------|-------------------------------|--------------|
@@ -24,7 +24,7 @@ java -jar target/HouseRentalPro-2.0-all.jar
 | Propriétaire  | proprio@houserental.com       | proprio123   |
 | Locataire     | fatima@email.com              | user123      |
 
-## 📁 Structure du projet
+##  Structure du projet
 
 ```
 src/main/java/com/houserental/
@@ -65,86 +65,86 @@ src/main/resources/com/houserental/
     └── dark.css    ← Override mode sombre
 ```
 
-## ✅ Fonctionnalités implémentées
+##  Fonctionnalités implémentées
 
-### 📅 Réservations avancées
-- ✅ Vérification disponibilité réelle (anti-double-booking SQL)
-- ✅ Annulation avec calcul pénalités (< 24h = 100%, 1-3j = 50%, 3-7j = 20%)
-- ✅ Modification de dates avec nouveau calcul montant
-- ✅ Paiement total / partiel / acompte
-- ✅ Calcul automatique du prix selon les dates
-- ✅ Historique des paiements (table `paiement`)
+###  Réservations avancées
+-  Vérification disponibilité réelle (anti-double-booking SQL)
+-  Annulation avec calcul pénalités (< 24h = 100%, 1-3j = 50%, 3-7j = 20%)
+-  Modification de dates avec nouveau calcul montant
+-  Paiement total / partiel / acompte
+-  Calcul automatique du prix selon les dates
+- Historique des paiements (table `paiement`)
 
-### 🔍 Recherche intelligente
-- ✅ Recherche live par adresse/ville
-- ✅ Filtres : ville, prix min/max, chambres min
-- ✅ Filtres équipements : WiFi, Piscine, Parking, Climatisation
-- ✅ Tri : plus récent, prix ↑, prix ↓, meilleures notes
+###  Recherche intelligente
+- Recherche live par adresse/ville
+-  Filtres : ville, prix min/max, chambres min
+-  Filtres équipements : WiFi, Piscine, Parking, Climatisation
+-  Tri : plus récent, prix ↑, prix ↓, meilleures notes
 
-### ⭐ Système d'avis
-- ✅ Notes 1-5 étoiles avec commentaire et date
-- ✅ Moyenne automatique calculée en SQL
-- ✅ Affichage par maison avec nom du locataire
-- ✅ Un seul avis par locataire par maison (contrainte DB)
-- ✅ Modération admin (suppression)
+###  Système d'avis
+-  Notes 1-5 étoiles avec commentaire et date
+-  Moyenne automatique calculée en SQL
+-  Affichage par maison avec nom du locataire
+-  Un seul avis par locataire par maison (contrainte DB)
+-  Modération admin (suppression)
 
-### 📆 Calendrier des disponibilités
-- ✅ Calendrier mensuel interactif JavaFX
-- ✅ Dates réservées en rouge, disponibles en vert, aujourd'hui en bleu
-- ✅ Navigation mois précédent / suivant
-- ✅ Tooltips sur chaque cellule
+###  Calendrier des disponibilités
+- Calendrier mensuel interactif JavaFX
+-  Dates réservées en rouge, disponibles en vert, aujourd'hui en bleu
+-  Navigation mois précédent / suivant
+-  Tooltips sur chaque cellule
 
-### 🔔 Notifications internes
-- ✅ Réservation confirmée, annulée
-- ✅ Paiement reçu
-- ✅ Badge compteur notifications non lues
-- ✅ Marquer comme lu (unitaire + tout)
+###  Notifications internes
+-  Réservation confirmée, annulée
+-  Paiement reçu
+-  Badge compteur notifications non lues
+-  Marquer comme lu (unitaire + tout)
 
-### 🏠 Gestion avancée des maisons
-- ✅ Statuts : disponible, occupée, maintenance, hors_service
-- ✅ Équipements : WiFi, Piscine, Parking, Clim, TV, Cuisine, Balcon, Ascenseur
-- ✅ Règles : Non-fumeur, Animaux interdits, Pas de fête
-- ✅ Coordonnées GPS (lat/lng)
-- ✅ Galerie photos multiples
+###  Gestion avancée des maisons
+-  Statuts : disponible, occupée, maintenance, hors_service
+-  Équipements : WiFi, Piscine, Parking, Clim, TV, Cuisine, Balcon, Ascenseur
+-  Règles : Non-fumeur, Animaux interdits, Pas de fête
+-  Coordonnées GPS (lat/lng)
+-  Galerie photos multiples
 
-### 👥 Multi-utilisateurs
-- ✅ Admin : tous les accès, stats, modération
-- ✅ Propriétaire : ses maisons
-- ✅ Locataire : réserver, payer, noter
+###  Multi-utilisateurs
+-  Admin : tous les accès, stats, modération
+-  Propriétaire : ses maisons
+-  Locataire : réserver, payer, noter
 
-### 🧾 Documents PDF
-- ✅ Contrat de location (iText)
-- ✅ Facture détaillée
-- ✅ Reçu de paiement
+###  Documents PDF
+- Contrat de location (iText)
+-  Facture détaillée
+-  Reçu de paiement
 
-### 📊 Export Excel
-- ✅ Export maisons (Apache POI)
-- ✅ Export réservations avec totaux
-- ✅ Export utilisateurs
+###  Export Excel
+-  Export maisons (Apache POI)
+-  Export réservations avec totaux
+-  Export utilisateurs
 
-### 🎨 Interface
-- ✅ Design premium Airbnb-inspired
-- ✅ Dark mode toggle
-- ✅ Cartes maisons avec hover animations
-- ✅ Badges colorés statuts
-- ✅ Graphiques revenus mensuels (BarChart)
-- ✅ Diagramme circulaire statuts maisons (PieChart)
-- ✅ KPI Dashboard
+###  Interface
+-  Design premium Airbnb-inspired
+-  Dark mode toggle
+-  Cartes maisons avec hover animations
+-  Badges colorés statuts
+- Graphiques revenus mensuels (BarChart)
+-  Diagramme circulaire statuts maisons (PieChart)
+-  KPI Dashboard
 
-### 🗄️ Base de données
-- ✅ SQLite avec WAL (performances)
-- ✅ Clés étrangères activées
-- ✅ Migrations automatiques
-- ✅ 8 maisons de démo pré-chargées
-- ✅ Avis de démo
+###  Base de données
+-  SQLite avec WAL (performances)
+-  Clés étrangères activées
+-  Migrations automatiques
+-  8 maisons de démo pré-chargées
+- Avis de démo
 
-## 📋 Prérequis
+##  Prérequis
 
 - Java 17+
 - Maven 3.8+
 - JavaFX 21 (géré par Maven)
 
-## 🔧 Dépendances Maven principales
+##  Dépendances Maven principales
 
 | Bibliothèque | Version | Usage |
 |---|---|---|
