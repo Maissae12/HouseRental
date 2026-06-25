@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.houserental.controller.AdminDashboardController"
+      styleClass="root-bg">
+
+    <!-- TOPBAR -->
+    <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="12">
+        <padding><Insets top="0" right="20" bottom="0" left="20"/></padding>
+        <Label text="🏠 HouseRental Pro" styleClass="topbar-brand"/>
+        <Label text="— Administration" style="-fx-text-fill:#aaa; -fx-font-size:13px;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="lblAdminName" styleClass="topbar-user"/>
+        <Button text="Profil" styleClass="btn-outline" onAction="#handleAdminProfile"/>
+        <Button text="🌙" styleClass="btn-icon" onAction="#handleToggleDarkMode"/>
+        <Button text="Déconnexion" styleClass="btn-outline" onAction="#handleLogout"/>
+    </HBox>
+
+    <TabPane styleClass="main-tabs" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+
+        <!-- DASHBOARD -->
+        <Tab text="📊 Dashboard">
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+                <VBox spacing="20">
+                    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+                    <Label text="Tableau de bord" styleClass="page-title"/>
+                    <HBox spacing="16">
+                        <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" alignment="CENTER">
+                            <Label text="🏠" style="-fx-font-size:32px;"/>
+                            <Label fx:id="lblTotalMaisons" text="0" styleClass="kpi-value"/>
+                            <Label text="Maisons total" styleClass="kpi-label"/>
+                        </VBox>
+                        <VBox styleClass="kpi-card kpi-green" HBox.hgrow="ALWAYS" alignment="CENTER">
+                            <Label text="✅" style="-fx-font-size:32px;"/>
+                            <Label fx:id="lblDisponibles" text="0" styleClass="kpi-value"/>
+                            <Label text="Disponibles" styleClass="kpi-label"/>
+                        </VBox>
+                        <VBox styleClass="kpi-card kpi-orange" HBox.hgrow="ALWAYS" alignment="CENTER">
+                            <Label text="🔑" style="-fx-font-size:32px;"/>
+                            <Label fx:id="lblOccupees" text="0" styleClass="kpi-value"/>
+                            <Label text="Occupées" styleClass="kpi-label"/>
+                        </VBox>
+                        <VBox styleClass="kpi-card kpi-blue" HBox.hgrow="ALWAYS" alignment="CENTER">
+                            <Label text="📅" style="-fx-font-size:32px;"/>
+                            <Label fx:id="lblTotalLocations" text="0" styleClass="kpi-value"/>
+                            <Label text="Réservations" styleClass="kpi-label"/>
+                        </VBox>
+                        <VBox styleClass="kpi-card kpi-red" HBox.hgrow="ALWAYS" alignment="CENTER">
+                            <Label text="💰" style="-fx-font-size:32px;"/>
+                            <Label fx:id="lblTotalRevenus" text="0 MAD" styleClass="kpi-value-sm"/>
+                            <Label text="Revenus totaux" styleClass="kpi-label"/>
+                        </VBox>
+                        <VBox styleClass="kpi-card kpi-purple" HBox.hgrow="ALWAYS" alignment="CENTER">
+                            <Label text="👥" style="-fx-font-size:32px;"/>
+                            <Label fx:id="lblTotalUsers" text="0" styleClass="kpi-value"/>
+                            <Label text="Utilisateurs" styleClass="kpi-label"/>
+                        </VBox>
+                    </HBox>
+                    <HBox spacing="16">
+                        <VBox styleClass="chart-card" HBox.hgrow="ALWAYS">
+                            <BarChart fx:id="chartRevenus" prefHeight="300" animated="true">
+                                <xAxis><CategoryAxis label="Mois"/></xAxis>
+                                <yAxis><NumberAxis label="MAD"/></yAxis>
+                            </BarChart>
+                        </VBox>
+                        <VBox styleClass="chart-card" prefWidth="300">
+                            <Label text="Répartition des maisons" styleClass="chart-title"/>
+                            <PieChart fx:id="chartStatuts" prefHeight="280" animated="true" labelsVisible="true"/>
+                        </VBox>
+                    </HBox>
+                    <Button text="🔄 Actualiser" styleClass="btn-outline" onAction="#handleRefreshDashboard"/>
+                </VBox>
+            </ScrollPane>
+        </Tab>
+
+        <!-- MAISONS -->
+        <Tab text="🏠 Maisons">
+            <VBox spacing="0">
+                <HBox alignment="CENTER_LEFT" spacing="10" styleClass="tab-toolbar">
+                    <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+                    <Label text="Gestion des maisons" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="➕ Ajouter" styleClass="btn-primary" onAction="#handleAddMaison"/>
+                    <Button text="📊 Export Excel" styleClass="btn-outline" onAction="#handleExportMaisonsExcel"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="filter-bar">
+                    <padding><Insets top="8" right="16" bottom="8" left="16"/></padding>
+                    <Label text="Filtres :" styleClass="field-label"/>
+                    <TextField fx:id="filterAdresse" promptText="🔍 Adresse..." prefWidth="200" styleClass="field-input" onAction="#handleFilter"/>
+                    <ComboBox fx:id="filterStatut" prefWidth="140" styleClass="field-input"/>
+                    <TextField fx:id="filterPrixMin" promptText="Prix min" prefWidth="100" styleClass="field-input"/>
+                    <TextField fx:id="filterPrixMax" promptText="Prix max" prefWidth="100" styleClass="field-input"/>
+                    <Button text="Filtrer" styleClass="btn-primary" onAction="#handleFilter"/>
+                    <Button text="Reset" styleClass="btn-outline" onAction="#handleResetFilter"/>
+                </HBox>
+                <TableView fx:id="tableMaisons" VBox.vgrow="ALWAYS" styleClass="pro-table">
+                    <columns>
+                        <TableColumn fx:id="colId"       text="#"         prefWidth="50"/>
+                        <TableColumn fx:id="colAdresse"  text="Adresse"   prefWidth="220"/>
+                        <TableColumn fx:id="colVille"    text="Ville"     prefWidth="120"/>
+                        <TableColumn fx:id="colChambres" text="Chambres"  prefWidth="80"/>
+                        <TableColumn fx:id="colPrix"     text="Prix/mois" prefWidth="120"/>
+                        <TableColumn fx:id="colStatut"   text="Statut"    prefWidth="110"/>
+                        <TableColumn fx:id="colNote"     text="Note"      prefWidth="80"/>
+                        <TableColumn fx:id="colActions"  text="Actions"   prefWidth="200"/>
+                    </columns>
+                    <placeholder><Label text="Aucune maison." styleClass="table-empty"/></placeholder>
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <!-- RESERVATIONS -->
+        <Tab text="📅 Réservations">
+            <VBox spacing="0">
+                <HBox alignment="CENTER_LEFT" spacing="10" styleClass="tab-toolbar">
+                    <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+                    <Label text="Toutes les réservations" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="🔄 Actualiser" styleClass="btn-outline" onAction="#handleRefreshLocations"/>
+                    <Button text="📊 Export Excel" styleClass="btn-outline" onAction="#handleExportLocationsExcel"/>
+                </HBox>
+                <TableView fx:id="tableLocations" VBox.vgrow="ALWAYS" styleClass="pro-table">
+                    <columns>
+                        <TableColumn fx:id="colLocMaison"    text="Maison"     prefWidth="200"/>
+                        <TableColumn fx:id="colLocUser"      text="Locataire"  prefWidth="160"/>
+                        <TableColumn fx:id="colLocDebut"     text="Début"      prefWidth="100"/>
+                        <TableColumn fx:id="colLocFin"       text="Fin"        prefWidth="100"/>
+                        <TableColumn fx:id="colLocMontant"   text="Montant"    prefWidth="110"/>
+                        <TableColumn fx:id="colLocStatut"    text="Statut"     prefWidth="110"/>
+                        <TableColumn fx:id="colLocPaiement"  text="Paiement"   prefWidth="110"/>
+                        <TableColumn fx:id="colLocActions"   text="Actions"    prefWidth="220"/>
+                    </columns>
+                    <placeholder><Label text="Aucune réservation." styleClass="table-empty"/></placeholder>
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <!-- UTILISATEURS -->
+        <Tab text="👥 Utilisateurs">
+            <VBox spacing="0">
+                <HBox alignment="CENTER_LEFT" spacing="10" styleClass="tab-toolbar">
+                    <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+                    <Label text="Gestion des utilisateurs" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="📊 Export Excel" styleClass="btn-outline" onAction="#handleExportUsersExcel"/>
+                </HBox>
+                <TableView fx:id="tableUsers" VBox.vgrow="ALWAYS" styleClass="pro-table">
+                    <columns>
+                        <TableColumn fx:id="colUserId"      text="#"       prefWidth="55"/>
+                        <TableColumn fx:id="colUserNom"     text="Nom"     prefWidth="200"/>
+                        <TableColumn fx:id="colUserEmail"   text="Email"   prefWidth="230"/>
+                        <TableColumn fx:id="colUserRole"    text="Rôle"    prefWidth="120"/>
+                        <TableColumn fx:id="colUserStatut"  text="Statut"  prefWidth="60"/>
+                        <TableColumn fx:id="colUserActions" text="Actions" prefWidth="1000"/>
+                    </columns>
+                    <placeholder><Label text="Aucun utilisateur." styleClass="table-empty"/></placeholder>
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <Tab text="Revenus &amp; Promotions">
+            <ScrollPane fitToWidth="true">
+                <VBox spacing="16">
+                    <padding><Insets top="18" right="20" bottom="20" left="20"/></padding>
+                    <VBox spacing="10" styleClass="section-box">
+                        <Label text="Configuration financiere" styleClass="section-title"/>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Commission plateforme (%)" styleClass="field-label"/>
+                            <TextField fx:id="fieldCommission" prefWidth="90" styleClass="field-input"/>
+                            <Label text="Ete mer (%)" styleClass="field-label"/>
+                            <TextField fx:id="fieldTarifEte" prefWidth="80" styleClass="field-input"/>
+                            <Label text="Hiver montagne (%)" styleClass="field-label"/>
+                            <TextField fx:id="fieldTarifHiver" prefWidth="80" styleClass="field-input"/>
+                            <Label text="Basse saison (%)" styleClass="field-label"/>
+                            <TextField fx:id="fieldTarifBasse" prefWidth="80" styleClass="field-input"/>
+                            <Button text="Enregistrer" styleClass="btn-primary" onAction="#handleSaveFinanceConfig"/>
+                        </HBox>
+                    </VBox>
+                    <VBox spacing="10" styleClass="section-box">
+                        <Label text="Nouveau code promo" styleClass="section-title"/>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <TextField fx:id="fieldPromoCode" promptText="CODE10" prefWidth="120" styleClass="field-input"/>
+                            <TextField fx:id="fieldPromoDesc" promptText="Description" prefWidth="240" styleClass="field-input"/>
+                            <TextField fx:id="fieldPromoPct" promptText="Pourcentage" prefWidth="100" styleClass="field-input"/>
+                            <Button text="Ajouter promo" styleClass="btn-primary" onAction="#handleAddPromotion"/>
+                        </HBox>
+                    </VBox>
+                    <HBox spacing="16">
+                        <VBox spacing="8" HBox.hgrow="ALWAYS">
+                            <Label text="Historique des paiements" styleClass="section-title"/>
+                            <TableView fx:id="tablePaiements" prefHeight="260" styleClass="pro-table">
+                                <columns>
+                                    <TableColumn fx:id="colPayTx" text="Transaction" prefWidth="150"/>
+                                    <TableColumn fx:id="colPayLocataire" text="Locataire" prefWidth="150"/>
+                                     <TableColumn fx:id="colPayMaison" text="Maison" prefWidth="180"/>
+                                    <TableColumn fx:id="colPayMontant" text="Montant" prefWidth="100"/>
+                                    <TableColumn fx:id="colPayCommission" text="Commission" prefWidth="100"/>
+                                    <TableColumn fx:id="colPayDate" text="Date" prefWidth="140"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                        <VBox spacing="8" HBox.hgrow="ALWAYS">
+                            <Label text="Revenus par proprietaire" styleClass="section-title"/>
+                            <TableView fx:id="tableRevenus" prefHeight="260" styleClass="pro-table">
+                                <columns>
+                                    <TableColumn fx:id="colRevProprio" text="Proprietaire" prefWidth="170"/>
+                                    <TableColumn fx:id="colRevNb" text="Paiements" prefWidth="80"/>
+                                    <TableColumn fx:id="colRevBrut" text="Brut" prefWidth="100"/>
+                                    <TableColumn fx:id="colRevCommission" text="Commission" prefWidth="100"/>
+                                    <TableColumn fx:id="colRevNet" text="Net" prefWidth="100"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </HBox>
+                    <Button text="Actualiser finances" styleClass="btn-outline" onAction="#handleRefreshFinance"/>
+                </VBox>
+            </ScrollPane>
+        </Tab>
+
+        <!-- AVIS -->
+        <Tab text="⭐ Avis">
+            <VBox spacing="0">
+                <HBox alignment="CENTER_LEFT" styleClass="tab-toolbar">
+                    <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+                    <Label text="Modération des avis" styleClass="section-title"/>
+                </HBox>
+                <TableView fx:id="tableAvis" VBox.vgrow="ALWAYS" styleClass="pro-table">
+                    <columns>
+                        <TableColumn fx:id="colAvisMaison"      text="Maison"      prefWidth="200"/>
+                        <TableColumn fx:id="colAvisUser"        text="Auteur"      prefWidth="150"/>
+                        <TableColumn fx:id="colAvisNote"        text="Note"        prefWidth="100"/>
+                        <TableColumn fx:id="colAvisCommentaire" text="Commentaire" prefWidth="320"/>
+                        <TableColumn fx:id="colAvisDate"        text="Date"        prefWidth="100"/>
+                        <TableColumn fx:id="colAvisActions"     text="Actions"     prefWidth="80"/>
+                    </columns>
+                    <placeholder><Label text="Aucun avis." styleClass="table-empty"/></placeholder>
+                </TableView>
+            </VBox>
+        </Tab>
+
+    </TabPane>
+</VBox>

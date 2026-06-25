@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.houserental.controller.ModifierReservationController"
+      styleClass="root-bg" spacing="20" alignment="CENTER" prefWidth="500" prefHeight="380">
+    <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+
+    <Label text="Modifier la reservation" styleClass="page-title"/>
+    <Label fx:id="lblMaison" styleClass="detail-adresse" wrapText="true"/>
+    <Separator/>
+
+    <HBox spacing="20" alignment="CENTER">
+        <VBox spacing="8">
+            <Label text="Nouvelle date de debut" styleClass="field-label"/>
+            <DatePicker fx:id="dateDebut" styleClass="field-input"/>
+        </VBox>
+        <VBox spacing="8">
+            <Label text="Nouvelle date de fin" styleClass="field-label"/>
+            <DatePicker fx:id="dateFin" styleClass="field-input"/>
+        </VBox>
+    </HBox>
+
+    <Label fx:id="lblMontant" wrapText="true"
+           style="-fx-font-size:14px; -fx-font-weight:bold;"/>
+
+    <HBox spacing="14" alignment="CENTER">
+        <Button text="Annuler" styleClass="btn-outline" onAction="#handleCancel"/>
+        <Button text="Confirmer la modification" styleClass="btn-primary" onAction="#handleSave"/>
+    </HBox>
+</VBox>

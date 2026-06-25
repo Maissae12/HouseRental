@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.houserental.controller.MaisonFormController"
+            styleClass="root-bg" prefWidth="740" prefHeight="680">
+
+    <top>
+        <HBox styleClass="tab-toolbar" alignment="CENTER_LEFT">
+            <padding><Insets top="14" right="20" bottom="14" left="20"/></padding>
+            <Label text="Formulaire Maison" styleClass="section-title"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox spacing="14">
+                <padding><Insets top="20" right="30" bottom="10" left="30"/></padding>
+
+                <!-- Adresse + Ville -->
+                <HBox spacing="14">
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Adresse *" styleClass="field-label"/>
+                        <TextField fx:id="fieldAdresse" promptText="12 rue des Roses..." styleClass="field-input"/>
+                    </VBox>
+                    <VBox spacing="5" prefWidth="180">
+                        <Label text="Ville" styleClass="field-label"/>
+                        <TextField fx:id="fieldVille" promptText="Casablanca" styleClass="field-input"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Surface, Chambres, SDB, Prix -->
+                <HBox spacing="14">
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Surface (m2) *" styleClass="field-label"/>
+                        <TextField fx:id="fieldSurface" promptText="120" styleClass="field-input"/>
+                    </VBox>
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Chambres *" styleClass="field-label"/>
+                        <TextField fx:id="fieldChambres" promptText="3" styleClass="field-input"/>
+                    </VBox>
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Salles de bain" styleClass="field-label"/>
+                        <TextField fx:id="fieldSallesDeBain" promptText="2" styleClass="field-input"/>
+                    </VBox>
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Prix/mois (MAD) *" styleClass="field-label"/>
+                        <TextField fx:id="fieldPrix" promptText="5000" styleClass="field-input"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Statut + GPS -->
+                <HBox spacing="14">
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Statut" styleClass="field-label"/>
+                        <ComboBox fx:id="comboStatut" maxWidth="Infinity" styleClass="field-input"/>
+                    </VBox>
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Latitude GPS" styleClass="field-label"/>
+                        <TextField fx:id="fieldLatitude" promptText="33.5731" styleClass="field-input"/>
+                    </VBox>
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label text="Longitude GPS" styleClass="field-label"/>
+                        <TextField fx:id="fieldLongitude" promptText="-7.5898" styleClass="field-input"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Description -->
+                <VBox spacing="5">
+                    <Label text="Description" styleClass="field-label"/>
+                    <TextArea fx:id="fieldDescription" prefRowCount="3" wrapText="true"
+                              promptText="Description de la maison..." styleClass="field-input"/>
+                </VBox>
+
+                <!-- Equipements : FlowPane au lieu de HBox wrap="true" -->
+                <VBox spacing="8" styleClass="section-box">
+                    <Label text="Equipements" styleClass="section-box-title"/>
+                    <FlowPane hgap="18" vgap="10">
+                        <CheckBox fx:id="cbWifi"      text="WiFi"/>
+                        <CheckBox fx:id="cbPiscine"   text="Piscine"/>
+                        <CheckBox fx:id="cbParking"   text="Parking"/>
+                        <CheckBox fx:id="cbClim"      text="Climatisation"/>
+                        <CheckBox fx:id="cbTv"        text="TV"/>
+                        <CheckBox fx:id="cbCuisine"   text="Cuisine equipee"/>
+                        <CheckBox fx:id="cbBalcon"    text="Balcon/Terrasse"/>
+                        <CheckBox fx:id="cbAscenseur" text="Ascenseur"/>
+                    </FlowPane>
+                </VBox>
+
+                <!-- Regles -->
+                <VBox spacing="8" styleClass="section-box">
+                    <Label text="Regles de la maison" styleClass="section-box-title"/>
+                    <HBox spacing="20">
+                        <CheckBox fx:id="cbNonFumeur"        text="Non-fumeur"/>
+                        <CheckBox fx:id="cbAnimauxInterdits" text="Animaux interdits"/>
+                        <CheckBox fx:id="cbPasDeFete"        text="Pas de fete"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Images -->
+                <VBox spacing="8" styleClass="section-box">
+                    <Label text="Photos" styleClass="section-box-title"/>
+                    <HBox spacing="14" alignment="CENTER_LEFT">
+                        <ImageView fx:id="imgPrincipale" fitWidth="160" fitHeight="110"
+                                   preserveRatio="false"
+                                   style="-fx-effect:dropshadow(gaussian,rgba(0,0,0,0.15),6,0,0,2);"/>
+                        <VBox spacing="8" HBox.hgrow="ALWAYS">
+                            <Label fx:id="lblImagePrincipale" text="Aucune image principale"
+                                   style="-fx-font-size:12px; -fx-text-fill:#888;"/>
+                            <Button text="Choisir image principale" styleClass="btn-outline"
+                                    onAction="#handleChooseImagePrincipale"/>
+                            <Label fx:id="lblGalerie" text="Galerie : 0 photo(s)"
+                                   style="-fx-font-size:12px; -fx-text-fill:#888;"/>
+                            <HBox spacing="8">
+                                <Button text="Ajouter photos galerie" styleClass="btn-outline"
+                                        onAction="#handleAddGalerieImages"/>
+                                <Button text="Retirer selection" styleClass="btn-outline"
+                                        onAction="#handleRemoveSelectedGalerie"/>
+                            </HBox>
+                            <ListView fx:id="listGalerie" prefHeight="80" styleClass="field-input"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="12" styleClass="detail-footer">
+            <padding><Insets top="12" right="24" bottom="12" left="24"/></padding>
+            <Button text="Annuler" styleClass="btn-outline" onAction="#handleCancel"/>
+            <Button fx:id="btnSave" text="Enregistrer" styleClass="btn-primary" onAction="#handleSave"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

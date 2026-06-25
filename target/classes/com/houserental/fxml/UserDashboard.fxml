@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.houserental.controller.UserDashboardController"
+      styleClass="root-bg">
+
+    <!-- TOPBAR -->
+    <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="12">
+        <padding><Insets top="0" right="20" bottom="0" left="20"/></padding>
+        <Label text="HouseRental Pro" styleClass="topbar-brand"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="lblUserName" styleClass="topbar-user"/>
+        <Label fx:id="lblNotifBadge" styleClass="notif-badge" text="" visible="false"/>
+        <Button fx:id="btnDarkMode" text="Mode sombre" styleClass="btn-icon"
+                onAction="#handleToggleDarkMode"/>
+        <Button text="Deconnexion" styleClass="btn-outline" onAction="#handleLogout"/>
+    </HBox>
+
+    <!-- ONGLETS - MEMES POUR TOUT LE MONDE -->
+    <TabPane fx:id="mainTabPane" styleClass="main-tabs"
+             tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+
+        <!-- ONGLET 1 : CHERCHER ET RESERVER (locataire + proprietaire) -->
+        <Tab text="Chercher une maison">
+            <VBox spacing="0">
+                <VBox styleClass="search-hero" alignment="CENTER" spacing="10">
+                    <padding><Insets top="22" right="30" bottom="22" left="30"/></padding>
+                    <Label text="Trouvez la maison parfaite" styleClass="hero-title"/>
+                    <HBox spacing="10" alignment="CENTER">
+                        <TextField fx:id="searchField" promptText="Ville, adresse..."
+                                   styleClass="search-input" prefWidth="400" HBox.hgrow="ALWAYS"/>
+                        <Button text="Rechercher" styleClass="btn-primary" onAction="#handleFilter"/>
+                        <Button text="Reinitialiser" styleClass="btn-outline" onAction="#handleResetFilter"/>
+                    </HBox>
+                </VBox>
+                <TitledPane text="Filtres avances" expanded="false">
+                    <VBox spacing="10">
+                        <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <VBox spacing="4">
+                                <Label text="Ville" styleClass="field-label"/>
+                                <ComboBox fx:id="filterVille" prefWidth="150" styleClass="field-input"/>
+                            </VBox>
+                            <VBox spacing="4">
+                                <Label text="Prix min" styleClass="field-label"/>
+                                <TextField fx:id="filterPrixMin" prefWidth="110" promptText="0" styleClass="field-input"/>
+                            </VBox>
+                            <VBox spacing="4">
+                                <Label text="Prix max" styleClass="field-label"/>
+                                <TextField fx:id="filterPrixMax" prefWidth="110" promptText="99999" styleClass="field-input"/>
+                            </VBox>
+                            <VBox spacing="4">
+                                <Label text="Chambres min" styleClass="field-label"/>
+                                <ComboBox fx:id="filterChambres" prefWidth="120" styleClass="field-input"/>
+                            </VBox>
+                            <VBox spacing="4">
+                                <Label text="Trier par" styleClass="field-label"/>
+                                <ComboBox fx:id="filterTri" prefWidth="160" styleClass="field-input"/>
+                            </VBox>
+                        </HBox>
+                        <HBox spacing="18" alignment="CENTER_LEFT">
+                            <Label text="Equipements :" styleClass="field-label"/>
+                            <CheckBox fx:id="cbWifi"    text="WiFi"          onAction="#handleFilter"/>
+                            <CheckBox fx:id="cbPiscine" text="Piscine"       onAction="#handleFilter"/>
+                            <CheckBox fx:id="cbParking" text="Parking"       onAction="#handleFilter"/>
+                            <CheckBox fx:id="cbClim"    text="Climatisation" onAction="#handleFilter"/>
+                        </HBox>
+                    </VBox>
+                </TitledPane>
+                <HBox alignment="CENTER_LEFT" styleClass="results-bar">
+                    <padding><Insets top="8" right="16" bottom="8" left="16"/></padding>
+                    <Label fx:id="lblNbResultats" styleClass="results-count"/>
+                </HBox>
+                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="cards-scroll">
+                    <FlowPane fx:id="flowMaisons" hgap="20" vgap="20" styleClass="cards-flow">
+                        <padding><Insets top="16" right="20" bottom="20" left="20"/></padding>
+                    </FlowPane>
+                </ScrollPane>
+            </VBox>
+        </Tab>
+
+        <!-- ONGLET 2 : MES RESERVATIONS (locataire + proprietaire) -->
+        <Tab text="Mes reservations">
+            <VBox spacing="0">
+                <HBox alignment="CENTER_LEFT" styleClass="tab-toolbar">
+                    <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+                    <Label text="Mes reservations" styleClass="section-title"/>
+                </HBox>
+                <TableView fx:id="tableReservations" VBox.vgrow="ALWAYS" styleClass="pro-table">
+                    <columns>
+                        <TableColumn fx:id="colResMaison"    text="Maison"    prefWidth="210"/>
+                        <TableColumn fx:id="colResDebut"     text="Debut"     prefWidth="105"/>
+                        <TableColumn fx:id="colResFin"       text="Fin"       prefWidth="105"/>
+                        <TableColumn fx:id="colResJours"     text="Jours"     prefWidth="65"/>
+                        <TableColumn fx:id="colResMontant"   text="Total"     prefWidth="115"/>
+                        <TableColumn fx:id="colResPaye"      text="Paye"      prefWidth="115"/>
+                        <TableColumn fx:id="colResStatut"    text="Statut"    prefWidth="105"/>
+                        <TableColumn fx:id="colResStatutPai" text="Paiement"  prefWidth="105"/>
+                        <TableColumn fx:id="colResActions"   text="Actions"   prefWidth="300"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="Aucune reservation." styleClass="table-empty"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <!-- ONGLET 3 : MES MAISONS - visible seulement pour le proprietaire (gere par code) -->
+        <Tab fx:id="tabMesMaisons" text="Mes maisons">
+            <VBox spacing="0">
+                <HBox alignment="CENTER_LEFT" spacing="10" styleClass="tab-toolbar">
+                    <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+                    <Label text="Mes maisons en location" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Ajouter une maison" styleClass="btn-primary" onAction="#handleAddMaison"/>
+                </HBox>
+                <HBox spacing="12" style="-fx-padding:14 16; -fx-background-color:white; -fx-border-color:transparent transparent #dee2e6 transparent; -fx-border-width:0 0 1 0;">
+                    <VBox styleClass="kpi-card kpi-blue" HBox.hgrow="ALWAYS" alignment="CENTER">
+                        <Label text="Total" styleClass="kpi-label"/>
+                        <Label fx:id="lblMesMaisons" text="0" styleClass="kpi-value"/>
+                    </VBox>
+                    <VBox styleClass="kpi-card kpi-green" HBox.hgrow="ALWAYS" alignment="CENTER">
+                        <Label text="Disponibles" styleClass="kpi-label"/>
+                        <Label fx:id="lblMesDisponibles" text="0" styleClass="kpi-value"/>
+                    </VBox>
+                    <VBox styleClass="kpi-card kpi-orange" HBox.hgrow="ALWAYS" alignment="CENTER">
+                        <Label text="Occupees" styleClass="kpi-label"/>
+                        <Label fx:id="lblMesOccupees" text="0" styleClass="kpi-value"/>
+                    </VBox>
+                    <VBox styleClass="kpi-card kpi-red" HBox.hgrow="ALWAYS" alignment="CENTER">
+                        <Label text="Revenus" styleClass="kpi-label"/>
+                        <Label fx:id="lblMesRevenus" text="0 MAD" styleClass="kpi-value-sm"/>
+                    </VBox>
+                </HBox>
+                <TableView fx:id="tableMesMaisons" VBox.vgrow="ALWAYS" styleClass="pro-table">
+                    <columns>
+                        <TableColumn fx:id="colMId"       text="#"         prefWidth="50"/>
+                        <TableColumn fx:id="colMAdresse"  text="Adresse"   prefWidth="200"/>
+                        <TableColumn fx:id="colMVille"    text="Ville"     prefWidth="120"/>
+                        <TableColumn fx:id="colMChambres" text="Chambres"  prefWidth="80"/>
+                        <TableColumn fx:id="colMPrix"     text="Prix/mois" prefWidth="120"/>
+                        <TableColumn fx:id="colMStatut"   text="Statut"    prefWidth="110"/>
+                        <TableColumn fx:id="colMNote"     text="Note"      prefWidth="110"/>
+                        <TableColumn fx:id="colMActions"  text="Actions"   prefWidth="300"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="Aucune maison. Cliquez sur Ajouter." styleClass="table-empty"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <!-- ONGLET 4 : AVIS (locataire + proprietaire) -->
+        <Tab text="Avis">
+            <VBox spacing="0">
+                <HBox alignment="CENTER_LEFT" styleClass="tab-toolbar">
+                    <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+                    <Label fx:id="lblTitreAvis" text="Mes avis" styleClass="section-title"/>
+                </HBox>
+                <TableView fx:id="tableAvis" VBox.vgrow="ALWAYS" styleClass="pro-table">
+                    <columns>
+                        <TableColumn fx:id="colAvisMaison"      text="Maison"      prefWidth="220"/>
+                        <TableColumn fx:id="colAvisUser"        text="Auteur"      prefWidth="150"/>
+                        <TableColumn fx:id="colAvisNote"        text="Note"        prefWidth="110"/>
+                        <TableColumn fx:id="colAvisCommentaire" text="Commentaire" prefWidth="320"/>
+                        <TableColumn fx:id="colAvisDate"        text="Date"        prefWidth="100"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="Aucun avis." styleClass="table-empty"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <!-- ONGLET 5 : NOTIFICATIONS (locataire + proprietaire) -->
+        <Tab text="Favoris">
+            <VBox spacing="0">
+                <HBox alignment="CENTER_LEFT" styleClass="tab-toolbar">
+                    <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+                    <Label text="Mes maisons favorites" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Actualiser" styleClass="btn-outline" onAction="#handleRefreshFavoris"/>
+                </HBox>
+                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="cards-scroll">
+                    <FlowPane fx:id="flowFavoris" hgap="20" vgap="20" styleClass="cards-flow">
+                        <padding><Insets top="16" right="20" bottom="20" left="20"/></padding>
+                    </FlowPane>
+                </ScrollPane>
+            </VBox>
+        </Tab>
+
+        <!-- ONGLET 6 : NOTIFICATIONS (locataire + proprietaire) -->
+        <Tab text="Notifications">
+            <VBox spacing="0">
+                <HBox alignment="CENTER_LEFT" styleClass="tab-toolbar">
+                    <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+                    <Label text="Mes notifications" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Tout marquer comme lu" styleClass="btn-outline"
+                            onAction="#handleMarquerToutesLues"/>
+                </HBox>
+                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+                    <VBox fx:id="vboxNotifications" spacing="8">
+                        <padding><Insets top="16" right="20" bottom="20" left="20"/></padding>
+                    </VBox>
+                </ScrollPane>
+            </VBox>
+        </Tab>
+
+    </TabPane>
+</VBox>

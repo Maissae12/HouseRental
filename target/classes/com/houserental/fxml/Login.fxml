@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<HBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.houserental.controller.LoginController"
+      styleClass="login-root">
+
+    <!-- Panel gauche : Branding -->
+    <VBox styleClass="login-left" alignment="CENTER" HBox.hgrow="ALWAYS" prefWidth="460">
+        <padding><Insets top="60" right="60" bottom="60" left="60"/></padding>
+        <Label text="🏠" style="-fx-font-size: 72px;"/>
+        <Label text="HouseRental Pro" styleClass="login-brand-title"/>
+        <Label text="La plateforme de location premium" styleClass="login-brand-sub"/>
+        <VBox spacing="16" style="-fx-padding: 40px 0 0 0;">
+            <Label text=" Recherche intelligente multi-filtres" styleClass="login-feature"/>
+            <Label text="Réservation en temps réel" styleClass="login-feature"/>
+            <Label text=" Calendrier des disponibilités" styleClass="login-feature"/>
+            <Label text=" Génération PDF automatique" styleClass="login-feature"/>
+            <Label text="Système d'avis &amp; notes" styleClass="login-feature"/>
+            <Label text="Export Excel professionnel" styleClass="login-feature"/>
+        </VBox>
+    </VBox>
+
+    <!-- Panel droit : Formulaires -->
+    <VBox fx:id="loginCard" styleClass="login-right" alignment="CENTER"
+          HBox.hgrow="ALWAYS" prefWidth="540">
+        <padding><Insets top="50" right="70" bottom="50" left="70"/></padding>
+
+        <TabPane fx:id="tabPane" styleClass="login-tabs" tabClosingPolicy="UNAVAILABLE">
+
+            <!-- Connexion -->
+            <Tab text="Connexion">
+                <VBox spacing="18" alignment="CENTER">
+                    <padding><Insets top="30" bottom="10"/></padding>
+                    <Label text="Bienvenue " styleClass="form-title"/>
+                    <Label text="Connectez-vous à votre compte" styleClass="form-sub"/>
+
+                    <VBox spacing="6">
+                        <Label text="Email" styleClass="field-label"/>
+                        <TextField fx:id="loginEmail" promptText="votre@email.com" styleClass="field-input"/>
+                    </VBox>
+                    <VBox spacing="6">
+                        <Label text="Mot de passe" styleClass="field-label"/>
+                        <PasswordField fx:id="loginPassword" promptText="••••••••" styleClass="field-input"/>
+                    </VBox>
+
+                    <Button text="Se connecter →" onAction="#handleLogin"
+                            styleClass="btn-primary-large" maxWidth="Infinity" fx:id="btnLogin"/>
+
+                    <Label fx:id="statusLabel" text="" styleClass="status-error"
+                           wrapText="true" visible="false" maxWidth="Infinity"/>
+
+                  <!-- <Label text="Admin : admin@houserental.com / admin123"
+                           style="-fx-font-size: 11px; -fx-text-fill: #bbb; -fx-padding: 4px 0 0 0;"/>
+                    <Label text="Propriétaire : proprio@houserental.com / proprio123"
+                           style="-fx-font-size: 11px; -fx-text-fill: #bbb;"/>
+                    <Label text="Locataire : fatima@email.com / user123"
+                           style="-fx-font-size: 11px; -fx-text-fill: #bbb;"/>--> 
+                </VBox>
+            </Tab>
+
+            <!-- Inscription -->
+            <Tab text="Inscription">
+                <VBox spacing="12" alignment="CENTER">
+                    <padding><Insets top="20" bottom="10"/></padding>
+                    <Label text="Créer un compte" styleClass="form-title"/>
+                    <Label text="Rejoignez HouseRental Pro" styleClass="form-sub"/>
+
+                    <HBox spacing="10">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Prénom *" styleClass="field-label"/>
+                            <TextField fx:id="regPrenom" promptText="Prénom" styleClass="field-input"/>
+                        </VBox>
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Nom *" styleClass="field-label"/>
+                            <TextField fx:id="regNom" promptText="Nom" styleClass="field-input"/>
+                        </VBox>
+                    </HBox>
+
+                    <VBox spacing="4">
+                        <Label text="Email *" styleClass="field-label"/>
+                        <TextField fx:id="regEmail" promptText="votre@email.com" styleClass="field-input"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label text="Téléphone" styleClass="field-label"/>
+                        <TextField fx:id="regTelephone" promptText="+212 6XX XXX XXX" styleClass="field-input"/>
+                    </VBox>
+                    <HBox spacing="10">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Mot de passe *" styleClass="field-label"/>
+                            <PasswordField fx:id="regPassword" promptText="Min. 6 caractères" styleClass="field-input"/>
+                        </VBox>
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Confirmer *" styleClass="field-label"/>
+                            <PasswordField fx:id="regPasswordConfirm" promptText="Confirmer" styleClass="field-input"/>
+                        </VBox>
+                    </HBox>
+                    <VBox spacing="4">
+                        <Label text="Je suis" styleClass="field-label"/>
+                        <ComboBox fx:id="regRole" maxWidth="Infinity" styleClass="field-input"/>
+                    </VBox>
+
+                    <Button text="Créer mon compte →" onAction="#handleRegister"
+                            styleClass="btn-primary-large" maxWidth="Infinity"/>
+                </VBox>
+            </Tab>
+        </TabPane>
+    </VBox>
+</HBox>
